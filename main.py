@@ -58,14 +58,14 @@ def draw_scene(frame):
     if frame % 48 < 22:
         d.rounded_rectangle((cx+80, cy-145, cx+195, cy-92), radius=14, fill="white", outline="#3b2419", width=3)
         d.polygon([(cx+95, cy-94), (cx+84, cy-78), (cx+119, cy-94)], fill="white", outline="#3b2419")
-        d.text((cx+98, cy-130), "ХЕ-ХЕ!", fill="#3b2419")
+        d.text((cx+98, cy-130), "HE-HE!", fill="#3b2419")
 
-    d.text((18, 18), "ЛЕСНОЙ БЕСПРЕДЕЛ — ТЕСТ №1", fill="#24452b")
-    d.text((18, 328), "Пробная процедурная анимация Шуршика", fill="white")
+    d.text((18, 18), "FOREST MAYHEM — TEST #1", fill="#24452b")
+    d.text((18, 328), "Procedural animation test: Shurshik", fill="white")
     return im
 
 frames = [draw_scene(i) for i in range(96)]
 frames[0].save(OUT / "shurshik_test.gif", save_all=True,
                append_images=frames[1:], duration=42, loop=0, optimize=True)
 frames[0].save(OUT / "shurshik_preview.png")
-print("Готово: output/shurshik_test.gif и output/shurshik_preview.png")
+print("Done: output/shurshik_test.gif and output/shurshik_preview.png")
