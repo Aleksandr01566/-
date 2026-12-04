@@ -1,0 +1,1 @@
+# Character source asset\n\nPlace the approved character sheet here as `shurshik_reference.png`.\nThe animation script reads `assets/shurshik_reference.png`.\n
