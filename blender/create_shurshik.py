@@ -199,6 +199,51 @@ uv("Buck tooth.R", (0.065,-0.526,1.735), (0.066,0.035,0.095), TOOTH, "head")
 for x in (-0.49,0.49):
     uv("Cheek freckle", (x,-0.493,1.82), (0.018,0.012,0.018), DARK, "head", segments=12, rings=8)
 
+
+# --------------------------- face controls: eyelids and mouth shapes ---------------------------
+# Eye lids are independent orange shells. Their scale-Z is the blink control.
+lidL = uv("Eyelid.L | blink control", (-0.235,-0.535,2.13), (0.247,0.025,0.002), FUR, "head", segments=24, rings=16)
+lidR = uv("Eyelid.R | blink control", (0.235,-0.535,2.12), (0.237,0.025,0.002), FUR, "head", segments=24, rings=16)
+for lid in (lidL, lidR):
+    lid["control"] = "Blink: animate local scale Z from 0.002 to about 0.27 and back"
+    lid.shape_key_add(name="Basis")
+    closed = lid.shape_key_add(name="Closed")
+    for v in closed.data:
+        v.co.z *= 135.0
+    # Use a short blink loop with two blinks per 48 frames.
+    for frame, value in ((1,0.002),(9,0.002),(11,0.27),(13,0.002),(37,0.002),(39,0.27),(41,0.002),(48,0.002)):
+        lid.scale.z = value
+        lid.keyframe_insert(data_path="scale", index=2, frame=frame, group="Blink")
+    if lid.animation_data and lid.animation_data.action:
+        lid.animation_data.action.name = "SHURSHIK_Blink_" + ("L" if lid==lidL else "R")
+        lid.animation_data.action.use_fake_user = True
+
+# Mouth cavity shape keys provide reusable cartoon phoneme/expression controls.
+mouth_obj = bpy.data.objects.get("Mouth cavity | open grin")
+if mouth_obj and mouth_obj.type == 'MESH':
+    mouth_obj.shape_key_add(name="Basis")
+    wide = mouth_obj.shape_key_add(name="Wide_Smile")
+    open_m = mouth_obj.shape_key_add(name="Open_A")
+    round_m = mouth_obj.shape_key_add(name="Round_O")
+    for i, v in enumerate(mouth_obj.data.vertices):
+        co = v.co.copy()
+        # Local sphere coordinates are normalized around the mesh origin.
+        wide.data[i].co.x = co.x * 1.22
+        wide.data[i].co.z = co.z * 0.78
+        open_m.data[i].co.z = co.z * 1.32
+        round_m.data[i].co.x = co.x * 0.62
+        round_m.data[i].co.z = co.z * 1.18
+    mouth_obj["face_controls"] = "Wide_Smile, Open_A, Round_O shape keys; animate values 0..1"
+    for key in (wide, open_m, round_m):
+        key.slider_min = 0.0
+        key.slider_max = 1.0
+
+# Exposed animator-friendly custom properties on the rig.
+rig["character"] = "SHURSHIK"
+rig["face_controls"] = "Mouth shape keys on Mouth cavity | open grin; eyelid objects scale Z"
+rig["tail_controls"] = "tail.00 through tail.03 pose bones"
+rig["animation_notes"] = "Actions are stored in the Action datablock; select SHURSHIK_RIG to preview body clips."
+
 # --------------------------- arms, fingers, legs ---------------------------
 for side, sgn in (("L",-1),("R",1)):
     shoulder=(sgn*0.32,-0.015,1.36)
@@ -318,6 +363,31 @@ make_action("SHURSHIK_TailWag", [
     (7, {"tail.00":(0,0,math.radians(8)), "tail.01":(0,0,math.radians(-5)), "tail.02":(0,0,math.radians(-8))}),
     (13, {"tail.00":(0,0,math.radians(-8)), "tail.01":(0,0,math.radians(5)), "tail.02":(0,0,math.radians(8))}),
 ], True)
+
+
+# Facial expression clips are independent object Actions (do not replace rig Actions).
+def animate_face_object(obj, name, frames):
+    obj.animation_data_create()
+    act=bpy.data.actions.new(name)
+    obj.animation_data.action=act
+    for frame, scale_z in frames:
+        obj.scale.z=scale_z
+        obj.keyframe_insert(data_path="scale", index=2, frame=frame, group="Face")
+    act.use_fake_user=True
+
+animate_face_object(lidL, "SHURSHIK_Blink_Left", [(1,0.002),(9,0.002),(11,0.27),(13,0.002),(37,0.002),(39,0.27),(41,0.002),(48,0.002)])
+animate_face_object(lidR, "SHURSHIK_Blink_Right", [(1,0.002),(9,0.002),(11,0.27),(13,0.002),(37,0.002),(39,0.27),(41,0.002),(48,0.002)])
+if mouth_obj and mouth_obj.data.shape_keys:
+    for key_name, samples in {
+        "Wide_Smile":[(1,0.0),(8,1.0),(20,1.0),(28,0.0)],
+        "Open_A":[(1,0.0),(6,1.0),(12,0.0)],
+        "Round_O":[(1,0.0),(6,1.0),(12,0.0)]
+    }.items():
+        key=mouth_obj.data.shape_keys.key_blocks.get(key_name)
+        if key:
+            for frame,value in samples:
+                key.value=value
+                key.keyframe_insert(data_path="value",frame=frame,group="Mouth")
 
 # Restore idle action and a clean neutral pose for the opening scene.
 rig.animation_data.action=bpy.data.actions.get("SHURSHIK_Idle")
