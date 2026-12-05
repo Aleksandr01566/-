@@ -1,25 +1,35 @@
-# Shurshik — procedural character project
+# Шуршик — Blender character builder
 
-This repository contains the approved visual reference and a Blender generator.
+## Запуск
+1. Откройте новый пустой файл Blender 3.6 LTS или 4.x.
+2. Workspace **Scripting** → **Open** → `blender/create_shurshik.py`.
+3. Нажмите **Run Script**, затем **F12** для тестового рендера.
+4. Сохраните сцену через **File → Save As**.
 
-## Build in Blender
-1. Open a new empty Blender file (3.6 LTS or 4.x).
-2. Open the Scripting workspace.
-3. Open `blender/create_shurshik.py`.
-4. Run Script, inspect the camera view, then press F12.
-5. Save the resulting scene as `shurshik.blend`.
+Скрипт использует только встроенный Blender Python API. При запуске очищает текущую сцену, поэтому не запускайте его в файле с нужной работой.
 
-The script uses built-in Blender Python only. It creates a stylized cartoon squirrel, separate facial/body pieces, a starter armature, six named Actions, camera and lights.
+## Содержимое
+- Процедурная мультяшная белка с отдельными объектами головы, корпуса, морды, хвоста, рук, ног и пальцев.
+- Стартовый armature с костями корпуса, головы, рук, ног, ушей, челюсти и четырёх сегментов хвоста.
+- Камера, три Area lights и простая студийная площадка.
+- Actions тела: `SHURSHIK_Idle`, `SHURSHIK_Point`, `SHURSHIK_Laugh`, `SHURSHIK_Startled`, `SHURSHIK_Smug`, `SHURSHIK_TailWag`.
+- Раздельные Actions моргания: `SHURSHIK_Blink_Left`, `SHURSHIK_Blink_Right`.
+- Shape keys рта: `Wide_Smile`, `Open_A`, `Round_O`.
 
-## Included Actions
-- `SHURSHIK_Idle` — subtle breathing/head/tail loop
-- `SHURSHIK_Point` — pointing gesture
-- `SHURSHIK_Laugh` — bouncing laugh
-- `SHURSHIK_Startled` — startled recoil
-- `SHURSHIK_Smug` — smug pose
-- `SHURSHIK_TailWag` — looping tail sway
+## Как управлять мимикой
+- Выберите объект `Mouth cavity | open grin` → Object Data Properties → Shape Keys.
+- Меняйте значения `Wide_Smile`, `Open_A`, `Round_O` от 0 до 1.
+- Выберите `Eyelid.L | blink control` и `Eyelid.R | blink control`: моргание анимируется по локальной оси Scale Z. Для готового клипа используйте Actions `SHURSHIK_Blink_Left/Right`.
+- Выберите `SHURSHIK_RIG` и откройте Dope Sheet → Action Editor, чтобы выбирать клипы тела.
 
-## Accuracy and limitations
-This is a procedural starter asset, not a finished studio-ready character. The shapes are separate objects attached to a starter armature; this is not yet a deformation-weighted mesh. Facial parts are separate objects; eyelid blink and phoneme mouth shapes still need proper shape keys/controllers. The generated actions must be inspected in Blender because the script has not been executed in this environment. The approved reference sheet remains the design authority.
+## Технические ограничения — обязательно прочитать
+Это улучшенный процедурный блок-аут, а не финальный production-ready риг:
+- Формы собраны из отдельных примитивных мешей и кривых; они не объединены в цельную скульптурную сетку.
+- Объекты привязаны к костям через bone parenting, а не через skinning/weight painting. Поэтому сгибы рук/ног и хвоста могут выглядеть жёстко или смещаться; это нужно проверить и довести в Blender.
+- Кисти имеют простые пальцы, но отдельного полноценного скелета пальцев пока нет.
+- Веки — отдельные оболочки с простым масштабированием, а не анатомические деформируемые веки; проверьте, что они закрывают глаза чисто.
+- Shape keys меняют форму рта, но не создают полноценную синхронизацию речи; зубы и язык пока отдельные объекты.
+- Повороты и клипы нужно просмотреть на всём диапазоне кадров. Скрипт не запускался в Blender в облачной среде, поэтому результат не считается проверенным до рендера.
 
-No existing repository content is deleted by this update.
+## Критерии приёмки
+Проверить фронтальный, боковой и три четверти ракурсы; проиграть каждый Action; убедиться, что нет разрывов геометрии, проваливания век, отрыва хвоста и пересечений частей тела. Только после этого можно называть модель готовой к производству.
