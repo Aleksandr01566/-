@@ -205,18 +205,11 @@ for x in (-0.49,0.49):
 lidL = uv("Eyelid.L | blink control", (-0.235,-0.535,2.13), (0.247,0.025,0.002), FUR, "head", segments=24, rings=16)
 lidR = uv("Eyelid.R | blink control", (0.235,-0.535,2.12), (0.237,0.025,0.002), FUR, "head", segments=24, rings=16)
 for lid in (lidL, lidR):
-    lid["control"] = "Blink: animate local scale Z from 0.002 to about 0.27 and back"
+    lid["control"] = "Blink: separate object Action drives local scale Z"
     lid.shape_key_add(name="Basis")
     closed = lid.shape_key_add(name="Closed")
     for v in closed.data:
         v.co.z *= 135.0
-    # Use a short blink loop with two blinks per 48 frames.
-    for frame, value in ((1,0.002),(9,0.002),(11,0.27),(13,0.002),(37,0.002),(39,0.27),(41,0.002),(48,0.002)):
-        lid.scale.z = value
-        lid.keyframe_insert(data_path="scale", index=2, frame=frame, group="Blink")
-    if lid.animation_data and lid.animation_data.action:
-        lid.animation_data.action.name = "SHURSHIK_Blink_" + ("L" if lid==lidL else "R")
-        lid.animation_data.action.use_fake_user = True
 
 # Mouth cavity shape keys provide reusable cartoon phoneme/expression controls.
 mouth_obj = bpy.data.objects.get("Mouth cavity | open grin")
