@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = [
     ROOT / "assets" / "shurshik_reference.png",
     ROOT / "Шуршик_ главный псих леса.png",
