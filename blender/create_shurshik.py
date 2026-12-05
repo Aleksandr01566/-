@@ -266,14 +266,15 @@ def set_pose(frame, values):
             pb.keyframe_insert(data_path="rotation_euler", frame=frame, group=name)
 
 def make_action(name, keys, loop=False):
+    # Give every clip its own Action before inserting any keyframes.
+    action=bpy.data.actions.new(name)
+    rig.animation_data.action=action
     # Reset all bones before each action.
     for pb in rig.pose.bones:
         pb.rotation_mode='XYZ'
         pb.rotation_euler=(0,0,0)
     for frame, values in keys:
         set_pose(frame, values)
-    action=bpy.data.actions.new(name)
-    rig.animation_data.action=action
     action.use_fake_user=True
     if loop:
         for fc in action.fcurves:
