@@ -103,10 +103,11 @@ def uv(name, loc, scale, material, parent_bone=None, rot=(0,0,0), segments=24, r
     o.data.materials.append(material)
     smooth(o)
     if parent_bone:
+        world_matrix = o.matrix_world.copy()
         o.parent = rig
         o.parent_type = 'BONE'
         o.parent_bone = parent_bone
-        o.matrix_parent_inverse = rig.matrix_world.inverted()
+        o.matrix_world = world_matrix
     return o
 
 def tube(name, points, radius, material, parent_bone=None):
@@ -125,10 +126,11 @@ def tube(name, points, radius, material, parent_bone=None):
     bpy.context.collection.objects.link(o)
     o.data.materials.append(material)
     if parent_bone:
+        world_matrix = o.matrix_world.copy()
         o.parent = rig
         o.parent_type = 'BONE'
         o.parent_bone = parent_bone
-        o.matrix_parent_inverse = rig.matrix_world.inverted()
+        o.matrix_world = world_matrix
     return o
 
 def cone(name, loc, radius, depth, material, parent_bone=None, rot=(0,0,0)):
@@ -143,10 +145,11 @@ def cone(name, loc, radius, depth, material, parent_bone=None, rot=(0,0,0)):
     bevel.segments = 3
     o.modifiers.new("Weighted normals", 'WEIGHTED_NORMAL')
     if parent_bone:
+        world_matrix = o.matrix_world.copy()
         o.parent = rig
         o.parent_type = 'BONE'
         o.parent_bone = parent_bone
-        o.matrix_parent_inverse = rig.matrix_world.inverted()
+        o.matrix_world = world_matrix
     return o
 
 # --------------------------- torso and tail ---------------------------
@@ -240,7 +243,8 @@ area_light("Rim | warm", (1.5,3,4), 380, 3.0, (1.0,0.36,0.12))
 
 # Toon-friendly settings: simple materials, no fur simulation, low render cost.
 scene.render.engine = 'BLENDER_EEVEE_NEXT' if hasattr(bpy.types, "BLENDER_EEVEE_NEXT") else 'BLENDER_EEVEE'
-scene.eevee.taa_render_samples = 32 if hasattr(scene, "eevee") else 32
+if hasattr(scene, "eevee"):
+    scene.eevee.taa_render_samples = 32
 scene.render.resolution_x=900
 scene.render.resolution_y=900
 scene.render.resolution_percentage=100
@@ -268,8 +272,8 @@ def make_action(name, keys, loop=False):
         pb.rotation_euler=(0,0,0)
     for frame, values in keys:
         set_pose(frame, values)
-    action=rig.animation_data.action
-    action.name=name
+    action=bpy.data.actions.new(name)
+    rig.animation_data.action=action
     action.use_fake_user=True
     if loop:
         for fc in action.fcurves:
