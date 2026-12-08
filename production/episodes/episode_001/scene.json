@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "episode_id": "episode_001",
+  "title": "Pipeline Test",
+  "fps": 24,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration_seconds": 12,
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "start_frame": 0,
+      "end_frame": 287,
+      "location_id": "location_placeholder",
+      "camera": {
+        "framing": "medium_two_shot",
+        "move": "slow_push_in"
+      },
+      "actors": [
+        {
+          "character_id": "lead_younger",
+          "performance_note": "energetic entrance, quick glance, one hand gesture",
+          "animation_clip": "placeholder_until_rig_ready"
+        },
+        {
+          "character_id": "lead_older",
+          "performance_note": "mostly still, delayed reaction, dry expression change",
+          "animation_clip": "placeholder_until_rig_ready"
+        }
+      ],
+      "audio": [],
+      "effects": [],
+      "qc_status": "blocked_pending_approved_character_assets"
+    }
+  ]
+}
