@@ -9,7 +9,9 @@
     "render-still": "remotion still src/index.ts AnimationLab out/animation-lab.png",
     "compositions": "remotion compositions src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck"
+    "test": "npm run typecheck",
+    "pre-render": "node -e \"require('node:fs').mkdirSync('out',{recursive:true})\"",
+    "pre-render-still": "node -e \"require('node:fs').mkdirSync('out',{recursive:true})\""
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
