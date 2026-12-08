@@ -16,3 +16,5 @@ jobs:
           python-version: "3.11"
       - name: Run legacy rig tests
         run: python -m unittest discover -s characters/shurshik/tests -v
+      - name: Run shared lead-character rig tests
+        run: python -m unittest discover -s production/animation/tests -v
