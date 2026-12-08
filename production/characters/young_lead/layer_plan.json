@@ -1,0 +1,33 @@
+{
+  "source_name": "young_lead_source_original.webp",
+  "source_dimensions": [
+    864,
+    1152
+  ],
+  "source_policy": "Immutable reference. Never overwrite or resample this file.",
+  "layer_canvas": "Every layer must be a full-canvas 864x1152 RGBA PNG.",
+  "layer_order_back_to_front": [
+    "rear_hair",
+    "torso_base",
+    "legs_left_right",
+    "shoes_left_right",
+    "arms_back",
+    "jacket_front_panels",
+    "head",
+    "face_overlays_eyes_brows_mouth",
+    "front_hair_and_accessories",
+    "cup_straw_and_fingers"
+  ],
+  "requirements": [
+    "Preserve original source RGB pixels wherever the original artwork is visible.",
+    "Do not crop individual layer canvases; retain common 864x1152 alignment.",
+    "Do not use rough automatic silhouette masks as production-ready part masks.",
+    "Document and visually inspect every repaired/painted hidden area.",
+    "Keep cup, straw, raised fingers, earbud cable and jacket details from being merged into one moving part."
+  ],
+  "known_limits": [
+    "The uploaded image is a flattened illustration.",
+    "Masks cannot recover pixels hidden behind overlapping body parts or props.",
+    "Large rotations and walk-cycle motion require repaired hidden anatomy first."
+  ]
+}
