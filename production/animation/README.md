@@ -1,28 +1,19 @@
-# Shared 2D animation rig
+# Remotion animation system
 
-This package is the reusable motion layer for both lead characters. The same clips are sampled for each character, while each character supplies its own proportions, pivot map, artwork layers, and acting profile.
+Remotion is the single animation and rendering engine for this project. The active implementation is in ../../remotion/.
 
-## Current motion library
+The Remotion project contains a reusable, frame-driven TypeScript motion library and an AnimationLab composition. Its current clips are idle (breathing / blink), walk, run, talk, gesture, point, laugh, surprised, react, turn, look, fall and recover.
 
-- idle / breathing / blink
-- walk / run
-- talk (mouth-open control for a renderer or viseme adapter)
-- gesture / point
-- laugh / surprised / react
-- turn / look
-- fall / recover
+Run it from the repository root:
 
-## Design
+    cd remotion
+    npm install
+    npm run studio
 
-- shared_rig.py returns a normalized pose for any timestamp; it does not depend on a specific frame rate.
-- ActingProfile changes motion amplitude, tempo, blink cadence, posture, gait, and reaction delay.
-- A renderer maps each part transform to the actual character's artwork and pivot points.
-- Both characters can share the clip library. Their visual models and pivot maps remain independent.
+See ../../remotion/README.md for setup, rendering, and limitations.
 
-## Current limitation
+## Important status
 
-The code is not yet attached to the two approved portrait references. The references must be available as source images and prepared into clean, layered artwork (head, torso, upper/lower limbs, hands, feet, eyes, brows, mouth, and clothing). Do not use this motion layer with a crude placeholder and call it a finished character.
+The AnimationLab is a technical motion-system preview using abstract shapes. It is not the approved lead-character rig and does not claim to be final animation. Character artwork must first be separated into clean, independently movable layers, repaired behind occlusions, and assigned reviewed pivot points. The same motion clips can then drive both lead characters through separate character adapters and acting profiles.
 
-Run tests:
-
-    python -m unittest discover -s production/animation/tests -v
+Older Python prototypes elsewhere in the repository are legacy experiments only; they are not the active animation engine.
