@@ -1,34 +1,30 @@
-# Шуршик — проект персонажа
+# Animated Series Production Pipeline
 
-Этот репозиторий теперь посвящён только Шуршику и инструментам подготовки его модели/анимации.
+Active development branch: `series-pipeline-foundation`.
 
-## Визуальный эталон
-Исходный утверждённый лист персонажа сохранён в корне:
-`Шуршик_ главный псих леса.png`.
+## Animation engine
 
-## Структура
-- `characters/shurshik/design_spec.md` — зафиксированный дизайн и требования.
-- `characters/shurshik/rig.py` — интерфейс позы: тело, голова, конечности, лицо и хвост.
-- `characters/shurshik/animations.py` — клипы idle, point, laugh, startled, smug и talk.
-- `characters/shurshik/tests/` — проверки интерфейса рига.
-- `tools/build_shurshik_art.py` — извлечение тестового PNG с прозрачностью из исходного листа.
-- `tools/render_shurshik_preview.py` — тестовый MP4 из PNG-выреза.
-- `characters/shurshik/ARTWORK_PIPELINE.md` — порядок художественной подготовки.
+The series uses **Remotion** as its single animation and rendering engine. The runnable project, reusable TypeScript motion clips, AnimationLab preview, setup instructions and automated type-check workflow are in [`remotion/`](remotion/README.md).
 
-## Статус — честно
-Код рига и клипов задаёт параметры позы и движения, но пока не привязан к полностью разделённой модели. Тестовый PNG/MP4 — не полноценная покадровая анимация: цельный вырез не имеет независимых суставов. Для финального персонажа нужно разделить исходный рисунок на слои, восстановить скрытые части и подключить их к ригу. Для 3D-версии отдельно потребуется полноценная модель, скелет и тестовые рендеры в Blender.
+To start on Windows PowerShell:
 
-Нельзя считать персонажа «готовым» только потому, что скрипты добавлены: готовность подтверждается запуском, тестами и просмотром рендера.
-
-## Проверка pose API
-Из корня репозитория:
-```bash
-python -m unittest discover -s characters/shurshik/tests -v
+```powershell
+cd remotion
+npm install
+npm run typecheck
+npm run studio
 ```
 
-## Следующий этап
-1. Проверить и поправить выделение персонажа по исходному листу.
-2. Разделить рисунок на анимационные слои и восстановить скрытые области.
-3. Подключить pose API к реальным слоям или к Blender armature.
-4. Отрендерить короткие тесты: моргание, ухмылка, жест, испуг, смех, хвост с запаздыванием.
-5. Утвердить модель после визуальной проверки автором.
+Choose **AnimationLab** in Remotion Studio. This is a technical motion preview; the approved character artwork and final rigs are not connected yet. See the Remotion README for rendering and current limitations.
+
+## Existing production materials
+
+- `production/characters/young_lead/` — character reference review, layer plan and artwork preparation notes.
+- `production/characters/young_lead/reference_collage/` — six uploaded character reference sheets.
+- `tools/character-layer-mapper/` — browser-based manual layer/mask mapping and image QA tools.
+- `production/episodes/` — episode scene data and schema.
+- `blender/`, `characters/shurshik/`, and earlier Python scripts — preserved legacy experiments, not the active Remotion engine.
+
+## Production quality gate
+
+The first real animation milestone is a short scene using approved, properly separated character artwork, expressive acting, dialogue/lip-sync, camera staging and a rendered video that has been visually reviewed. A successful TypeScript check or abstract rig preview alone does not satisfy that milestone.
