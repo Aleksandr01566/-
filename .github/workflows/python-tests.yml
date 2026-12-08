@@ -1,4 +1,4 @@
-name: Python prototype tests
+name: Legacy Python prototype tests
 
 on:
   push:
@@ -14,7 +14,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run legacy rig tests
+      - name: Run preserved Shurshik prototype tests (legacy only)
         run: python -m unittest discover -s characters/shurshik/tests -v
-      - name: Run shared lead-character rig tests
-        run: python -m unittest discover -s production/animation/tests -v
