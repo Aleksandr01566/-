@@ -29,5 +29,17 @@ The source image is a single flat illustration. A polygon mask alone cannot inve
 ## Character-specific rig mapping
 Use the shared clip sampler in `production/animation/shared_rig.py`. Map its normalized transforms to per-character pivots. The second character reuses clips but gets its own pivot map and ActingProfile.
 
+## Non-destructive asset QA
+Keep the untouched source file in a separate `source/` folder and never overwrite it. Export each part as a full-canvas RGBA PNG in `layers/`; do not crop layers independently because the common canvas preserves pivot alignment. For ordinary cutout layers, preserve original RGB pixels exactly and use alpha only to define visibility. Intentional painted repairs should be isolated and documented.
+
+Run the layer checker before rigging:
+
+```bash
+python -m pip install pillow numpy
+python tools/character-layer-mapper/validate_layers.py source/young_lead.png layers/ --report layer-qa.json
+```
+
+The checker verifies canvas dimensions, empty layers, visible RGB changes, and pairwise mask overlaps. Overlap warnings are not automatically errors: shoulder/elbow/hip joint overlaps may be intentional, but must be reviewed visually. The checker cannot judge anatomy or whether a hidden area has been reconstructed convincingly.
+
 ## Quality gate
-Do not call this production-ready until the model has front/three-quarter/side consistency, repaired occluded areas, clean joint deformations, readable facial poses, and a rendered 10–15 second scene.
+Do not call this production-ready until the model has front/three-quarter/side consistency, repaired occluded areas, clean joint deformations, readable facial poses, and a rendered 10–15 second scene. Every layer set must also pass the technical checks above and a human visual review at 100% zoom.
